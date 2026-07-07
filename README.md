@@ -363,50 +363,6 @@ exchange_rates/2026/07/07/exchange-rates-13.json
 
 ---
 
-## ⚠️ Important Fixes Before Deployment
-
-Before running this project in AWS, review the following common issues:
-
-### 1. Lambda stored procedure call
-
-In `lambda_function.py`, make sure the procedure call uses the schema name correctly:
-
-```python
-query2 = """
-CALL CURRENCY.SP_EXCHANGE_RATE_LOADING(%s, %s);
-"""
-```
-
-### 2. Snowflake procedure database typo
-
-In `snowflake.sql`, make sure the procedure is created under the correct database name:
-
-```sql
-CREATE OR REPLACE PROCEDURE CURRENCY_DB.CURRENCY.SP_EXCHANGE_RATE_LOADING(
-    p_json_data STRING,
-    p_datetime TIMESTAMP_NTZ
-)
-```
-
-### 3. Secret name spelling
-
-The code currently expects:
-
-```text
-db/currency-echange-rate
-```
-
-If you want the correct spelling, update both AWS Secrets Manager and code consistently:
-
-```text
-db/currency-exchange-rate
-```
-
-### 4. Do not expose secrets
-
-Replace real usernames, hosts, passwords, API keys, and account values before pushing to GitHub.
-
----
 
 ## 🛠️ Technologies Used
 
